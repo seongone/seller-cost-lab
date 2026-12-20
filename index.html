@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7fb">
-<meta name="description" content="로켓그로스 입고 운임과 포장비, 바코드 부착·오류 수정 비용을 분리해 계산합니다. 체험단 모집은 재고, 출고 여력, 검수 시간에 맞춰 하루 한도를 구합니다.">
+<meta name="description" content="로켓그로스 반출 배송비, 입고 운임과 포장비, 바코드 부착·오류 수정 비용을 분리해 계산합니다. 체험단 모집은 재고, 출고 여력, 검수 시간에 맞춰 하루 한도를 구합니다.">
 <link rel="canonical" href="https://seongone.github.io/seller-cost-lab/">
 <meta property="og:url" content="https://seongone.github.io/seller-cost-lab/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"셀러 계산실","url":"https://seongone.github.io/seller-cost-lab/","inLanguage":"ko-KR","operatingSystem":"Any","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="셀러 계산실 | 쿠팡 입고 비용과 체험단 하루 모집 한도">
-<meta property="og:description" content="상품 입고와 체험단 모집을 계획할 때 쓰는 두 가지 무료 계산기입니다. 입력한 숫자는 서버로 전송하지 않습니다.">
-<title>셀러 계산실 | 쿠팡 로켓그로스 입고 비용·체험단 하루 모집 한도</title>
+<meta property="og:title" content="셀러 계산실 | 쿠팡 입고 비용·반출 배송비와 체험단 하루 모집 한도">
+<meta property="og:description" content="입고, 반출, 체험단 모집에 쓰는 세 가지 무료 계산기입니다. 입력한 숫자는 서버로 전송하지 않습니다.">
+<title>셀러 계산실 | 쿠팡 로켓그로스 입고 비용·반출 배송비·체험단 하루 모집 한도</title>
 <style>
 :root{color-scheme:light;--ink:#162342;--sub:#51617c;--line:#dfe5ef;--blue:#264fd3;--teal:#006b60;--bg:#f6f7fb}
 *{box-sizing:border-box}
@@ -125,20 +125,23 @@ th+th,td+td{text-align:right}
  .note{padding:12px}.read{align-items:start;flex-direction:column;gap:3px;font-size:14px;padding:15px}
  .read small{font-size:13px}details{margin:4px 15px 10px}.caption,.math{font-size:12px}th,td{font-size:13px;padding:7px 4px}
 }
-@media(max-width:360px){.badge,.reset svg{display:none}.intro h1{font-size:clamp(23px,7.2vw,26px)}.top nav{gap:9px}.reset{padding:0}.costline{grid-template-columns:auto;gap:0}.costline dd{padding-left:17px}.inputs,.stats{gap:13px 8px}label:not(.choice),legend,.choice span{font-size:13px}}
+@media(max-width:360px){.badge,.reset svg{display:none}.intro h1{font-size:clamp(23px,7.2vw,26px)}.top nav{gap:9px;font-size:12px}.reset{padding:0}.costline{grid-template-columns:auto;gap:0}.costline dd{padding-left:17px}.inputs,.stats{gap:13px 8px}label:not(.choice),legend,.choice span{font-size:13px}}
 @media print{body{background:white}.panel{break-inside:avoid}.result{print-color-adjust:exact}.reset,nav{display:none}.top{border:0}}
+#outbound{--accent:#6540a9;--soft:#f4eeff;--navy:#352753;--light:#e2cbff}
+.field.auto{background:var(--soft);color:var(--accent);border-color:transparent;font-weight:750}
+@media(max-width:425px){.panel table td,.panel table th{padding:7px 2px;font-size:12px}.intro h1{max-width:9em}.logo{font-size:15px}.top nav{font-size:12px;gap:10px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">계산기로 이동</a>
 <header class="top"><div class="wrap">
 <div class="logo"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#244fd8"/><path d="M8 13l10-5 10 5-10 5z" fill="#b9e7ff"/><path d="M8 15.5l9 4.5v9l-9-4.5zM19 20l9-4.5v9L19 29z" fill="#fff"/></svg>셀러 계산실</div>
-<nav aria-label="계산기 바로가기"><a href="#inbound">입고 비용</a><a href="#daily">하루 모집<span class="long"> 한도</span></a></nav>
+<nav aria-label="계산기 바로가기"><a href="#inbound">입고 비용</a><a href="#outbound">반출<span class="long"> 배송비</span></a><a href="#daily">하루 모집<span class="long"> 한도</span></a></nav>
 </div></header>
 <main class="wrap" id="main">
 <div class="intro">
 <div class="brief"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3M12 14v3"/></svg>입력값은 이 기기에서만 계산합니다</div>
-<h1>입고 비용과 <span style="white-space:nowrap">하루 모집 한도</span></h1>
+<h1>입고·반출 비용과 <span style="white-space:nowrap">하루 모집 한도</span></h1>
 <p>처음 보이는 수량과 비용은 계산 예시입니다. 내 상품의 숫자로 바꾸면 결과가 바로 달라집니다.</p>
 </div>
 <noscript>계산 결과를 보려면 브라우저에서 자바스크립트를 켜 주세요. 아래 계산 기준과 참고 글은 그대로 읽을 수 있습니다.</noscript>
@@ -148,10 +151,11 @@ th+th,td+td{text-align:right}
 <div class="columns">
 <div>
 <div class="inputs">
+<label>개별 포장 세 변 합<span class="field"><input type="number" id="itemCm" value="110" min="0" step="any" inputmode="decimal" autocomplete="off"><span class="unit">cm</span></span></label>
+<label>개별 포장 무게<span class="field"><input type="number" id="itemKg" value="7" min="0" step="any" inputmode="decimal" autocomplete="off"><span class="unit">kg</span></span></label>
 <label>입고 수량<span class="field"><input type="number" id="quantity" value="40" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">개</span></span></label>
-<label>포장 후 크기<select id="size">
-<option value="0">극소형·소형</option><option value="1" selected>중형</option><option value="2">대형 1·2·특대형</option>
-</select></label>
+<div><div class="legend">예상 입고 규격</div><output id="size" class="field auto" aria-live="polite">—</output></div>
+<p class="wide hint">판매 단위 하나를 포장한 뒤 가로·세로·높이를 더하세요. 무게와 세 변 합을 모두 만족하는 가장 작은 규격으로 계산합니다. 최초 입고 때 센터 실측으로 확정됩니다.</p>
 <label>센터까지 총운임<span class="field"><input type="number" id="shipping" value="4000" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">원</span></span></label>
 <label>개당 준비비<span class="field"><input type="number" id="preparation" value="100" min="0" max="10000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">원</span></span></label>
 <div class="wide note">판매 단위를 기준으로 입력하세요. 두 개 묶음 40세트를 입고한다면 수량은 40개입니다. 준비비에는 포장재와 직접 작업한 비용만 넣으세요.</div>
@@ -188,15 +192,46 @@ th+th,td+td{text-align:right}
 <details>
 <summary>바코드 단가표와 계산 범위 보기</summary>
 <p>처음 부착하는 작업과 잘못 붙이거나 훼손된 바코드를 고치는 작업은 단가가 다릅니다. 표에 적은 작업 단가는 상품 한 개 기준입니다. 실제 부가세와 적용 단가는 윙 비용 상세에서 확인하세요.</p>
-<table><thead><tr><th scope="col">크기 유형</th><th scope="col">부착 대행</th><th scope="col">오류 수정</th></tr></thead>
-<tbody><tr><td>극소형·소형</td><td>125원</td><td>400원</td></tr>
-<tr><td>중형</td><td>175원</td><td>500원</td></tr>
-<tr><td>대형 1·2·특대형</td><td>250원</td><td>700원</td></tr></tbody></table>
-<p>단가 확인일은 2026년 12월 20일입니다. 일부 국내 입고 센터에서만 부착을 대행합니다. 신청 가능 여부와 실제 청구 수량은 윙 입고 화면과 정산 내역을 확인하세요.</p>
+<p>각 크기와 무게는 모두 이하 기준입니다. 250cm 또는 30kg을 초과하면 입고할 수 없습니다.</p>
+<table><thead><tr><th scope="col">규격</th><th scope="col">세 변 합</th><th scope="col">무게</th><th scope="col">부착</th><th scope="col">오류 수정</th></tr></thead>
+<tbody><tr><td>극소형</td><td>80cm</td><td>2kg</td><td>125원</td><td>400원</td></tr>
+<tr><td>소형</td><td>100cm</td><td>5kg</td><td>125원</td><td>400원</td></tr>
+<tr><td>중형</td><td>120cm</td><td>10kg</td><td>175원</td><td>500원</td></tr>
+<tr><td>대형 1</td><td>140cm</td><td>15kg</td><td>250원</td><td>700원</td></tr>
+<tr><td>대형 2</td><td>160cm</td><td>20kg</td><td>250원</td><td>700원</td></tr>
+<tr><td>특대형</td><td>250cm</td><td>30kg</td><td>250원</td><td>700원</td></tr></tbody></table>
+<p>단가 확인일은 2026년 12월 20일입니다. 국내에서 입고하는 상품의 부착 대행은 일부 센터에서, 오류 수정은 모든 센터에서 제공합니다. 신청 가능 여부와 실제 청구 수량은 윙 입고 화면과 정산 내역을 확인하세요.</p>
 <p>동일 규격 한 종류의 입고 건을 가정합니다. 센터 운임에 입고 수량 전체의 포장·작업 준비비와 해당 바코드 서비스 비용을 더합니다. 입고 한 개당 금액은 합계를 전체 입고 수량으로 나눈 값입니다.</p>
 <p>작업 방식은 한 번에 한 종류만 계산합니다. 같은 입고 건을 두 방식으로 나눠 계산했다면 전체 운임과 준비비를 두 번 더하지 마세요. 입출고비, 고객 배송비, 보관비, 반품비, 판매 수수료는 이 합계에서 제외했습니다.</p>
 </details>
 <div class="read"><small>에이스애드 판매자 가이드</small><a href="https://aceads.kr/guide/coupang-rocket-growth">판매자배송과 로켓그로스의 개당 비용 비교하기 <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="panel" id="outbound" aria-labelledby="outbound-title">
+<div class="sectionHead"><h2 id="outbound-title"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M3 17V5h11v12H8m6-9h4l4 5v4h-2m-6 0h2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></span>반출 상자 배송비</h2>
+<button type="button" class="reset" id="outbound-reset">예시 복원</button></div>
+<div class="columns">
+<div><div class="inputs">
+<p class="wide note">물류센터에서 판매자에게 돌려보내는 상자 한 개를 기준으로 계산합니다. 일부 센터와 상품에만 적용되며, 상품별 반출 작업비는 제외합니다.</p>
+<label>상자 세 변 합<span class="field"><input type="number" id="boxCm" value="100" min="0" step="any" inputmode="decimal" autocomplete="off"><span class="unit">cm</span></span></label>
+<label>상자 무게<span class="field"><input type="number" id="boxKg" value="7" min="0" step="any" inputmode="decimal" autocomplete="off"><span class="unit">kg</span></span></label>
+<label>같은 규격 상자 수<span class="field"><input type="number" id="boxes" value="1" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">개</span></span></label>
+<div><div class="legend">반출 상자 규격</div><output id="boxSize" class="field auto" aria-live="polite">—</output></div>
+</div><p class="error" id="out-error" role="alert"></p></div>
+<div class="result" aria-live="polite" aria-atomic="true"><h3>반출 배송비 합계 · 부가세 포함</h3><div class="big"><b id="out-total">—</b><span>원</span></div>
+<p class="explain" id="box-math"></p><p class="advice" id="box-advice"></p></div>
+</div>
+<details><summary>상자별 반출 배송비 표 보기</summary>
+<p>세 변 합과 무게의 상한을 둘 다 충족해야 합니다. 예를 들어 100cm·7kg인 상자는 무게가 B의 6kg을 넘으므로 C 요금이 적용됩니다. 규격이 다른 상자는 각각 계산한 뒤 합치세요.</p>
+<table><thead><tr><th scope="col">규격</th><th scope="col">세 변 합</th><th scope="col">무게</th><th scope="col">상자당 배송비</th></tr></thead>
+<tbody><tr><td>A</td><td>80cm</td><td>6kg</td><td>2,420원</td></tr>
+<tr><td>B</td><td>100cm</td><td>6kg</td><td>2,420원</td></tr>
+<tr><td>C</td><td>120cm</td><td>10kg</td><td>3,080원</td></tr>
+<tr><td>D</td><td>140cm</td><td>15kg</td><td>4,180원</td></tr>
+<tr><td>E</td><td>160cm</td><td>20kg</td><td>5,500원</td></tr>
+<tr><td>F</td><td>180cm</td><td>22kg</td><td>8,800원</td></tr>
+<tr><td>G</td><td>200cm</td><td>25kg</td><td>12,100원</td></tr></tbody></table>
+<p>2026년 12월 20일 확인 기준입니다. 200cm 또는 25kg을 넘는 상자는 센터에 별도 문의하세요.</p>
+</details>
 </section>
 <section class="panel" id="daily" aria-labelledby="daily-title">
 <div class="sectionHead"><h2 id="daily-title"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M2 20v-2a5 5 0 015-5h3a5 5 0 015 5v2M16 4a4 4 0 010 8m2 2a5 5 0 014 5v1"/><circle cx="8.5" cy="7" r="4"/></svg></span>체험단 하루 모집 한도</h2>
@@ -247,12 +282,25 @@ const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
 const won=n=>fmt(n)+'원';
 const people=n=>fmt(n)+'명';
 const width=(id,n,max)=>by(id+'-bar').style.width=(max>0?n*100/max:0)+'%';
-const unitRates={attach:[125,175,250],fix:[400,500,700]};
+const itemRates=[["극소형",80,2,125,400],["소형",100,5,125,400],["중형",120,10,175,500],["대형 1",140,15,250,700],["대형 2",160,20,250,700],["특대형",250,30,250,700]];
+const boxRates=[["A",80,6,2420],["B",100,6,2420],["C",120,10,3080],["D",140,15,4180],["E",160,20,5500],["F",180,22,8800],["G",200,25,12100]];
+function tier(prefix,rows){
+ const cm=num(prefix+'Cm'),kg=num(prefix+'Kg');
+ if(!(cm>0 && kg>0))return null;
+ return rows.find(row=>cm<=row[1]&&kg<=row[2]);
+}
 const service=()=>document.querySelector('input[name=task]:checked').value;
-const fieldNames={quantity:'입고 수량',shipping:'센터까지 총운임',preparation:'개당 준비비',charged:'작업 대상 수량',rate:'개당 작업 단가',target:'남은 모집 목표',stock:'체험용 가용 재고',units:'한 명당 상품 수',capacity:'오늘 총출고 한도',reserved:'먼저 나갈 주문',minutes:'검수에 쓸 시간',each:'한 명당 검수 시간'};
+const fieldNames={boxes:'상자 수',quantity:'입고 수량',shipping:'센터까지 총운임',preparation:'개당 준비비',charged:'작업 대상 수량',rate:'개당 작업 단가',target:'남은 모집 목표',stock:'체험용 가용 재고',units:'한 명당 상품 수',capacity:'오늘 총출고 한도',reserved:'먼저 나갈 주문',minutes:'검수에 쓸 시간',each:'한 명당 검수 시간'};
 function validate(group,err){
  const issues=[];
  for(const input of by(group).querySelectorAll('input[type=number]')){
+  if(input.step==='any'){
+   const invalid=!(input.valueAsNumber>0);
+   input.setAttribute('aria-invalid',String(invalid));
+   if(invalid){issues.push('세 변 합과 무게에 각각 0보다 큰 숫자를 입력하세요.');input.setAttribute('aria-describedby',err)}
+   else input.removeAttribute('aria-describedby');
+   continue;
+  }
   const wrong=!input.closest('[hidden]')&&(!Number.isSafeInteger(input.valueAsNumber)||!input.validity.valid);
   input.setAttribute('aria-invalid',String(wrong));
   if(wrong){
@@ -269,7 +317,8 @@ function pickTask(newMode){
  const hints={none:'직접 붙이면 대행 수수료가 없습니다. 직접 쓴 라벨과 작업 비용을 개당 준비비에 반영하세요.',attach:'바코드를 새로 붙일 수량만 적으세요. 작업을 맡길 수 있는 센터인지 확인하세요.',fix:'훼손·오부착 등으로 다시 붙이는 수량만 입력하세요. 중형의 수정 단가는 새 부착 단가와 다릅니다.'};
  set('task-hint',hints[mode]);
  if(mode!=='none'){
-  by('rate').value=unitRates[mode][Number(by('size').value)];
+  const row=tier('item',itemRates);
+  by('rate').value=row?row[mode==='attach'?3:4]:'';
   if(newMode)by('charged').value=mode==='fix'?1:by('quantity').value;
  }
 }
@@ -280,12 +329,15 @@ function inbound(event){
  if(changed?.name==='task'){
   fullQty=mode==='attach';
   pickTask(true);
- }else if(changed?.id==='size')pickTask(false);
+ }else if(['itemCm','itemKg'].includes(changed?.id))pickTask(false);
  else if(changed?.id==='charged')fullQty=mode==='attach'&&num('charged')===num('quantity');
  else if(changed?.id==='quantity'&&fullQty&&mode==='attach')by('charged').value=by('quantity').value;
  const q=num('quantity');
  by('charged').max=Number.isSafeInteger(q)&&q>0?q:1000000;
- if(!validate('inbound','in-error')){
+ const row=tier('item',itemRates);
+ set('size',row?row[0]:row===null?'입력 확인':'입고 불가');
+ if(!validate('inbound','in-error')||!row){
+  if(row===undefined)set('in-error','세 변 합이 250cm 또는 무게가 30kg을 초과해 입고할 수 없습니다.');
   by('cost-figure').hidden=true;
   set('total','—');set('per','입력값을 확인하면 비용이 표시됩니다.');return;
  }
@@ -304,6 +356,18 @@ function inbound(event){
   set(id+'-value',won(value));width(id,value,total);
  }
  set('cost-advice',mode==='none'?'운임과 개당 준비비만 합산했습니다. 고객에게 보내는 배송비는 별도입니다.':'입고 한 개당 운임은 '+won(freight/q)+', 바코드 작업비는 평균 '+won(label/q)+'입니다. 포장·작업 준비비 '+won(prep)+'도 포함했습니다.');
+}
+function outbound(){
+ const row=tier('box',boxRates);
+ set('boxSize',row?row[0]:row===null?'입력 확인':'규격 초과');
+ if(!validate('outbound','out-error')||!row){
+  if(row===undefined)set('out-error','표의 상한을 초과합니다. 반출 가능 여부와 비용은 센터에 별도 문의하세요.');
+  set('out-total','—');set('box-math','');set('box-advice',by('out-error').textContent);return;
+ }
+ const n=num('boxes');
+ set('out-total',fmt(n*row[3]));set('box-math',row[0]+' 규격 · 상자당 '+won(row[3])+' × '+fmt(n)+'개');
+ const cm=boxRates.find(r=>num('boxCm')<=r[1])[0],kg=boxRates.find(r=>num('boxKg')<=r[2])[0];
+ set('box-advice','세 변 합 기준 '+cm+', 무게 기준 '+kg+'입니다. '+(cm===kg?'두 기준이 일치합니다.':'더 큰 규격인 '+row[0]+'로 계산했습니다.'));
 }
 function daily(){
  if(!validate('daily','day-error')){
@@ -329,18 +393,18 @@ function daily(){
  if(demand*units>stock)advice+=' 남은 목표 전체를 채우려면 상품 '+fmt(demand*units-stock)+'개가 더 필요합니다.';
  set('day-advice',advice);
 }
-for(const id of ['inbound','daily']){
- const refresh=id==='inbound'?inbound:daily;
+for(const id of ['inbound','outbound','daily']){
+ const refresh=id==='inbound'?inbound:id==='outbound'?outbound:daily;
  by(id).addEventListener('input',refresh);
  by(id+'-reset').addEventListener('click',()=>{
   for(const input of by(id).querySelectorAll('input')){
    if(input.type==='radio')input.checked=input.defaultChecked;
    else input.value=input.defaultValue;
   }
-  if(id==='inbound'){by('size').value='1';fullQty=true;pickTask(true)}
+  if(id==='inbound'){fullQty=true;pickTask(true)}
   refresh();
  });
 }
-pickTask(true);inbound();daily();
+pickTask(true);inbound();outbound();daily();
 </script>
 </body></html>
