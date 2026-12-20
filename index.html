@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="description" content="로켓그로스 입고 운임과 포장비, 바코드 부착·오류 수정 비용을 분리해 계산합니다. 체험단 모집은 재고, 출고 여력, 검수 시간에 맞춰 하루 한도를 구합니다.">
+<link rel="canonical" href="https://seongone.github.io/seller-cost-lab/">
+<meta property="og:url" content="https://seongone.github.io/seller-cost-lab/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"셀러 계산실","url":"https://seongone.github.io/seller-cost-lab/","inLanguage":"ko-KR","operatingSystem":"Any","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="셀러 계산실 | 쿠팡 입고 비용과 체험단 하루 모집 한도">
+<meta property="og:description" content="상품 입고와 체험단 모집을 계획할 때 쓰는 두 가지 무료 계산기입니다. 입력한 숫자는 서버로 전송하지 않습니다.">
+<title>셀러 계산실 | 쿠팡 로켓그로스 입고 비용·체험단 하루 모집 한도</title>
+<style>
+:root{color-scheme:light;--ink:#162342;--sub:#51617c;--line:#dfe5ef;--blue:#264fd3;--teal:#006b60;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,fieldset,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{color:inherit;letter-spacing:inherit;font:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button{background:none;border:0}
+:focus-visible,input[type=radio]:focus-visible+span{outline:3px solid #ed9620;outline-offset:3px}
+.wrap{max-width:1136px;width:92%;margin:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap,nav,.logo,.brief,.sectionHead,.read,.reset,.badge,.credit{display:flex;align-items:center;gap:10px}
+.top .wrap,.sectionHead,.read,.credit{justify-content:space-between}
+.top .wrap{min-height:74px}
+.logo{font-size:20px;font-weight:850;letter-spacing:-.055em}
+.logo svg{width:36px;height:36px}
+nav{gap:26px;font-size:15px;font-weight:650;color:#394960}
+nav a,.read a{text-decoration:none}
+nav a{padding:10px 0}
+nav a:hover,.read a:hover{text-decoration:underline}
+.intro{padding:44px 0 30px}
+.brief{color:var(--blue);font-size:14px;font-weight:750}
+h1{font-size:clamp(31px,4vw,44px);line-height:1.25;letter-spacing:-.062em;margin:8px 0 12px}
+.intro p,.credit{color:var(--sub)}
+.panel{--accent:var(--blue);--soft:#eef3ff;--navy:#142750;--light:#acc7ff;--hi:#77baff;border-radius:22px;border:1px solid var(--line);background:#fff;margin-bottom:32px;box-shadow:0 5px 20px #0c306105;scroll-margin-top:18px}
+#daily{--accent:var(--teal);--soft:#e4f7f2;--navy:#0a393d;--light:#abdfd7;--hi:#64e0be}
+.sectionHead{padding:23px 32px;border-bottom:1px solid #e9edf4}
+h2{display:flex;align-items:center;gap:13px;line-height:1.35;font-size:clamp(20px,2.2vw,25px);letter-spacing:-.045em}
+.badge{background:var(--soft);color:var(--accent);border-radius:12px;flex:none;justify-content:center;width:44px;height:44px}
+.badge svg{width:26px;height:26px}
+.reset{font-size:14px;flex-shrink:0;font-weight:600;color:var(--sub);min-height:44px;gap:6px;padding:0 4px}
+.reset:hover{color:var(--accent)}
+.columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding:30px 32px 20px;align-items:start}
+.inputs,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px;align-items:start}
+.wide,fieldset{grid-column:1/-1}
+fieldset{padding:0;border:0;min-width:0}
+.legend,label:not(.choice),legend{display:block;padding:0;margin:0;font-size:15px;font-weight:700}
+.field,.choice span,select{border:1px solid #cdd6e4;border-radius:10px;background:white;min-height:48px;width:100%;display:flex;align-items:center;margin-top:7px}
+.field:focus-within,select:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);outline:0}
+.field:has(input[aria-invalid=true]){border-color:#b42228}
+.field{padding:0 13px;gap:6px}
+.unit{color:#61708a;font-size:14px;font-weight:500;flex:none}
+input[type=number]{width:100%;color:var(--accent);background:transparent;font-size:17px;font-weight:720;outline:0;border:0;padding:8px 0;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+select{font-size:16px;font-weight:650;padding:10px 12px;color:var(--accent)}
+.radios{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;inset:10px 0 auto;margin:0;opacity:0;width:100%;height:35px;cursor:pointer}
+.choice span{font-size:15px;font-weight:650;color:var(--sub);justify-content:center;text-align:center;padding:7px 4px}
+.choice input:checked+span{color:var(--accent);border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.hint,.error,details{font-size:14px;color:var(--sub);line-height:1.65}
+.error{font-weight:650;color:#b42228;margin-top:14px}
+.error:empty,[hidden]{display:none!important}
+.hint{margin-top:7px}
+.stats{margin-top:15px}
+.note{font-size:14px;padding:13px 16px;line-height:1.65;background:#f4f7fb;border-radius:10px;color:#455770}
+.result{background:var(--navy);color:white;border-radius:17px;padding:26px;min-width:0}
+.result h3{font-weight:650;font-size:16px;color:var(--light)}
+.big{font-size:clamp(30px,3.6vw,43px);letter-spacing:-.045em;line-height:1.25;font-weight:780;margin:6px 0}
+.big span{font-size:.62em;margin-left:4px}
+.explain{font-size:15px;color:#edf3ff}
+.divider{margin:22px 0;border-top:1px solid #ffffff35}
+.strip,.meter{display:flex;overflow:hidden;background:#ffffff20;border-radius:5px}
+.strip{height:16px;gap:0;margin-bottom:16px}
+.strip i,.meter i{display:block;height:100%}
+.freight{background:#73b9ff}
+.pack{background:#9ae7db}
+.label{background:#ffc388}
+.costline,.metric{font-size:14px}
+.costline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px;margin-top:13px}
+.costline dt::before{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px;content:"";background:var(--swatch)}
+.costline dd,.metric b{font-size:15px;font-weight:720}
+.math{color:#d4e0f5;display:block;padding-left:17px;font-size:13px}
+.advice{background:#ffffff10;color:#f6faff;font-size:14px;margin-top:18px;border-radius:10px;padding:12px 14px}
+.metric{margin-top:14px}
+.metric div:first-child{display:flex;justify-content:space-between;gap:16px}
+.meter{height:8px;margin-top:6px}
+.meter i{background:#84aeb0}
+.limiting b{color:var(--hi)}
+.limiting .meter i{background:var(--hi)}
+.caption{margin-top:12px;font-size:13px;color:var(--light)}
+details{margin:0 32px 20px}
+summary{font-weight:700;color:var(--sub);padding:10px 0}
+details p{max-width:850px;margin-bottom:8px}
+table{border-collapse:collapse;margin:6px 0 12px;width:100%;max-width:610px;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);color:var(--accent)}
+th+th,td+td{text-align:right}
+.read{border-top:1px solid var(--line);padding:20px 32px;gap:16px;font-size:15px}
+.read a{color:var(--accent);font-weight:700}
+.read small{font-size:14px;color:var(--sub);flex:none}
+.credit{align-items:flex-start;font-size:14px;padding:0 0 38px;gap:6px 24px;flex-wrap:wrap}
+.credit strong{color:var(--ink)}
+.skip{position:absolute;left:-100vw;top:6px;background:white;padding:10px}
+.skip:focus{left:10px}
+@media(max-width:850px){
+ .wrap{max-width:660px}.columns{grid-template-columns:1fr;padding:22px;gap:22px}.sectionHead,.read{padding:16px 22px}
+ .result{padding:22px}.intro{padding:32px 0 24px}details{margin:0 22px 15px}
+}
+@media(max-width:550px){
+ .top .wrap{min-height:62px}.logo{font-size:17px;gap:7px}.logo svg{width:29px;height:29px}
+ nav{font-size:14px;gap:15px}.long{display:none}.brief,.note,.hint,details{font-size:13px}
+ h1{font-size:clamp(26px,6.6vw,34px)}.intro p{font-size:15px}.intro{padding:25px 0 21px}
+ .panel{border-radius:16px;margin-bottom:22px}.sectionHead{padding:12px 15px}
+ .badge{width:32px;height:32px;border-radius:9px}.badge svg{width:21px;height:21px}
+ h2{font-size:19px;gap:7px}.reset{gap:3px;font-size:13px}.columns{padding:18px 15px 8px;gap:18px}
+ .inputs,.stats{gap:15px 10px}.legend,label:not(.choice),legend{font-size:14px}
+ .field{padding:0 9px;gap:4px}.field,.choice span,select{margin-top:5px;min-height:45px}
+ .choice span,.unit{font-size:13px}.result{padding:19px 17px}.costline dd,.metric b{font-size:14px}
+ .note{padding:12px}.read{align-items:start;flex-direction:column;gap:3px;font-size:14px;padding:15px}
+ .read small{font-size:13px}details{margin:4px 15px 10px}.caption,.math{font-size:12px}th,td{font-size:13px;padding:7px 4px}
+}
+@media(max-width:360px){.badge,.reset svg{display:none}.intro h1{font-size:clamp(23px,7.2vw,26px)}.top nav{gap:9px}.reset{padding:0}.costline{grid-template-columns:auto;gap:0}.costline dd{padding-left:17px}.inputs,.stats{gap:13px 8px}label:not(.choice),legend,.choice span{font-size:13px}}
+@media print{body{background:white}.panel{break-inside:avoid}.result{print-color-adjust:exact}.reset,nav{display:none}.top{border:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">계산기로 이동</a>
+<header class="top"><div class="wrap">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#244fd8"/><path d="M8 13l10-5 10 5-10 5z" fill="#b9e7ff"/><path d="M8 15.5l9 4.5v9l-9-4.5zM19 20l9-4.5v9L19 29z" fill="#fff"/></svg>셀러 계산실</div>
+<nav aria-label="계산기 바로가기"><a href="#inbound">입고 비용</a><a href="#daily">하루 모집<span class="long"> 한도</span></a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="intro">
+<div class="brief"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3M12 14v3"/></svg>입력값은 이 기기에서만 계산합니다</div>
+<h1>입고 비용과 <span style="white-space:nowrap">하루 모집 한도</span></h1>
+<p>처음 보이는 수량과 비용은 계산 예시입니다. 내 상품의 숫자로 바꾸면 결과가 바로 달라집니다.</p>
+</div>
+<noscript>계산 결과를 보려면 브라우저에서 자바스크립트를 켜 주세요. 아래 계산 기준과 참고 글은 그대로 읽을 수 있습니다.</noscript>
+<section class="panel" id="inbound" aria-labelledby="inbound-title">
+<div class="sectionHead"><h2 id="inbound-title"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/></svg></span>로켓그로스 입고 비용</h2>
+<button type="button" class="reset" id="inbound-reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.1 7"/></svg>예시 복원</button></div>
+<div class="columns">
+<div>
+<div class="inputs">
+<label>입고 수량<span class="field"><input type="number" id="quantity" value="40" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">개</span></span></label>
+<label>포장 후 크기<select id="size">
+<option value="0">극소형·소형</option><option value="1" selected>중형</option><option value="2">대형 1·2·특대형</option>
+</select></label>
+<label>센터까지 총운임<span class="field"><input type="number" id="shipping" value="4000" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">원</span></span></label>
+<label>개당 준비비<span class="field"><input type="number" id="preparation" value="100" min="0" max="10000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">원</span></span></label>
+<div class="wide note">판매 단위를 기준으로 입력하세요. 두 개 묶음 40세트를 입고한다면 수량은 40개입니다. 준비비에는 포장재와 직접 작업한 비용만 넣으세요.</div>
+<fieldset><legend>바코드 처리 방식</legend>
+<div class="radios">
+<label class="choice"><input type="radio" name="task" value="none"><span>직접 준비</span></label>
+<label class="choice"><input type="radio" name="task" value="attach" checked><span>부착 대행</span></label>
+<label class="choice"><input type="radio" name="task" value="fix"><span>오류 수정</span></label>
+</div>
+<p class="hint" id="task-hint"></p>
+<div class="stats" id="service-fields">
+<label>작업 대상 수량<span class="field"><input type="number" id="charged" value="40" min="0" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">개</span></span></label>
+<label>개당 작업 단가<span class="field"><input type="number" id="rate" value="175" min="0" max="10000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">원</span></span></label>
+</div>
+</fieldset>
+<div class="wide hint">모든 비용을 부가세 제외 금액으로 맞춰 주세요. 기본 단가는 크기와 작업 방식을 바꾸면 갱신됩니다. 입고할 때 윙에 표시되는 금액으로 조정하세요.</div>
+</div>
+<p class="error" id="in-error" role="alert"></p>
+</div>
+<div class="result">
+<div aria-live="polite" aria-atomic="true"><h3>이번 입고 준비비 합계</h3><div class="big"><b id="total">—</b><span>원</span></div>
+<p class="explain" id="per"></p></div>
+<div class="divider"></div>
+<figure id="cost-figure" aria-label="비용별 구성">
+<div class="strip" aria-hidden="true"><i class="freight" id="freight-bar"></i><i class="pack" id="pack-bar"></i><i class="label" id="label-bar"></i></div>
+<dl>
+<div class="costline" style="--swatch:#73b9ff"><dt><span id="freight-title">센터 운임</span><span class="math" id="freight-formula"></span></dt><dd id="freight-value"></dd></div>
+<div class="costline" style="--swatch:#9ae7db"><dt><span id="pack-title">포장·작업 준비비</span><span class="math" id="pack-formula"></span></dt><dd id="pack-value"></dd></div>
+<div class="costline" style="--swatch:#ffc388"><dt><span id="label-title">바코드 부착 대행</span><span class="math" id="label-formula"></span></dt><dd id="label-value"></dd></div>
+</dl>
+<p class="advice" id="cost-advice"></p>
+</figure>
+</div></div>
+<details>
+<summary>바코드 단가표와 계산 범위 보기</summary>
+<p>처음 부착하는 작업과 잘못 붙이거나 훼손된 바코드를 고치는 작업은 단가가 다릅니다. 표에 적은 작업 단가는 상품 한 개 기준입니다. 실제 부가세와 적용 단가는 윙 비용 상세에서 확인하세요.</p>
+<table><thead><tr><th scope="col">크기 유형</th><th scope="col">부착 대행</th><th scope="col">오류 수정</th></tr></thead>
+<tbody><tr><td>극소형·소형</td><td>125원</td><td>400원</td></tr>
+<tr><td>중형</td><td>175원</td><td>500원</td></tr>
+<tr><td>대형 1·2·특대형</td><td>250원</td><td>700원</td></tr></tbody></table>
+<p>단가 확인일은 2026년 12월 20일입니다. 일부 국내 입고 센터에서만 부착을 대행합니다. 신청 가능 여부와 실제 청구 수량은 윙 입고 화면과 정산 내역을 확인하세요.</p>
+<p>동일 규격 한 종류의 입고 건을 가정합니다. 센터 운임에 입고 수량 전체의 포장·작업 준비비와 해당 바코드 서비스 비용을 더합니다. 입고 한 개당 금액은 합계를 전체 입고 수량으로 나눈 값입니다.</p>
+<p>작업 방식은 한 번에 한 종류만 계산합니다. 같은 입고 건을 두 방식으로 나눠 계산했다면 전체 운임과 준비비를 두 번 더하지 마세요. 입출고비, 고객 배송비, 보관비, 반품비, 판매 수수료는 이 합계에서 제외했습니다.</p>
+</details>
+<div class="read"><small>에이스애드 판매자 가이드</small><a href="https://aceads.kr/guide/coupang-rocket-growth">판매자배송과 로켓그로스의 개당 비용 비교하기 <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="panel" id="daily" aria-labelledby="daily-title">
+<div class="sectionHead"><h2 id="daily-title"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M2 20v-2a5 5 0 015-5h3a5 5 0 015 5v2M16 4a4 4 0 010 8m2 2a5 5 0 014 5v1"/><circle cx="8.5" cy="7" r="4"/></svg></span>체험단 하루 모집 한도</h2>
+<button type="button" class="reset" id="daily-reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.1 7"/></svg>예시 복원</button></div>
+<div class="columns">
+<div>
+<div class="inputs">
+<label>남은 모집 목표<span class="field"><input type="number" id="target" value="24" min="0" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">명</span></span></label>
+<label>체험용 가용 재고<span class="field"><input type="number" id="stock" value="18" min="0" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">개</span></span></label>
+<label>한 명당 상품 수<span class="field"><input type="number" id="units" value="2" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">개</span></span></label>
+<label>오늘 총출고 한도<span class="field"><input type="number" id="capacity" value="16" min="0" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">건</span></span></label>
+<label>먼저 나갈 주문<span class="field"><input type="number" id="reserved" value="10" min="0" max="1000000" step="1" inputmode="numeric" autocomplete="off"><span class="unit">건</span></span></label>
+<label>검수에 쓸 시간<span class="field"><input type="number" id="minutes" value="45" min="0" max="1440" step="1" inputmode="numeric" autocomplete="off"><span class="unit">분</span></span></label>
+<label>한 명당 검수 시간<span class="field"><input type="number" id="each" value="9" min="1" max="1440" step="1" inputmode="numeric" autocomplete="off"><span class="unit">분</span></span></label>
+<div class="hint">미리 배정한 물량과 일반 판매용 재고를 뺀 뒤 남은 수량을 가용 재고로 적으세요.</div>
+<p class="wide note">한 명당 한 건을 출고하며, 신청 확인과 출고를 모두 오늘 마치는 조건입니다. 기존 주문과 대기 물량은 먼저 나갈 주문에 포함하세요.</p>
+</div><p class="error" id="day-error" role="alert"></p>
+</div>
+<div class="result">
+<div aria-live="polite" aria-atomic="true"><h3>오늘 추가로 받을 수 있는 인원</h3>
+<div class="big"><b id="limit">—</b><span>명</span></div>
+<p class="explain" id="bottleneck"></p></div>
+<div class="divider"></div>
+<figure id="daily-figure" aria-label="조건별 모집 가능 인원">
+<div class="metric" id="goal-row"><div><span>남은 모집 목표</span><b id="goal-value"></b></div><div class="meter" aria-hidden="true"><i id="goal-bar"></i></div></div>
+<div class="metric" id="inventory-row"><div><span>재고로 가능한 인원</span><b id="inventory-value"></b></div><div class="meter" aria-hidden="true"><i id="inventory-bar"></i></div></div>
+<div class="metric" id="orders-row"><div><span>출고할 수 있는 인원</span><b id="orders-value"></b></div><div class="meter" aria-hidden="true"><i id="orders-bar"></i></div></div>
+<div class="metric" id="review-row"><div><span>검수할 수 있는 인원</span><b id="review-value"></b></div><div class="meter" aria-hidden="true"><i id="review-bar"></i></div></div>
+<figcaption class="caption">가장 짧은 막대가 오늘의 한도를 결정합니다.</figcaption>
+<p class="advice" id="day-advice"></p></figure>
+</div></div>
+<details>
+<summary>하루 한도를 정하는 방법 보기</summary>
+<p>재고는 한 명에게 줄 상품 수로, 검수 시간은 한 명을 확인하는 데 드는 시간으로 나누고 소수점 이하는 버립니다. 총출고 한도에서 기존 주문을 빼면 오늘 더 보낼 수 있는 건수가 나옵니다. 음수라면 0건입니다.</p>
+<p>남은 모집 목표와 세 조건을 비교해 가장 작은 값을 적용합니다. 예를 들어 재고는 9명분, 출고는 6건, 검수는 5명까지 가능하면 목표가 24명 남았어도 오늘은 최대 5명입니다.</p>
+<p>휴무일이나 미처리 주문이 있으면 해당 날짜의 숫자를 새로 입력하세요. 여기서는 수량만 계산합니다. 실제 신청이나 인원 배정은 진행되지 않습니다.</p>
+</details>
+<div class="read"><small>쉽다체험단 운영 가이드</small><a href="https://easyreview.kr/handbook/daily-capacity">평일과 휴무일을 반영한 모집 일정 짜기 <span aria-hidden="true">↗</span></a></div>
+</section>
+</main>
+<footer class="wrap credit"><strong>에이스애드·쉽다체험단 제공</strong><span>쿠팡 공식 계산기가 아닙니다. 입력값은 저장하거나 전송하지 않습니다.</span></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const set=(id,s)=>{by(id).textContent=s};
+const num=id=>by(id).valueAsNumber;
+const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+const won=n=>fmt(n)+'원';
+const people=n=>fmt(n)+'명';
+const width=(id,n,max)=>by(id+'-bar').style.width=(max>0?n*100/max:0)+'%';
+const unitRates={attach:[125,175,250],fix:[400,500,700]};
+const service=()=>document.querySelector('input[name=task]:checked').value;
+const fieldNames={quantity:'입고 수량',shipping:'센터까지 총운임',preparation:'개당 준비비',charged:'작업 대상 수량',rate:'개당 작업 단가',target:'남은 모집 목표',stock:'체험용 가용 재고',units:'한 명당 상품 수',capacity:'오늘 총출고 한도',reserved:'먼저 나갈 주문',minutes:'검수에 쓸 시간',each:'한 명당 검수 시간'};
+function validate(group,err){
+ const issues=[];
+ for(const input of by(group).querySelectorAll('input[type=number]')){
+  const wrong=!input.closest('[hidden]')&&(!Number.isSafeInteger(input.valueAsNumber)||!input.validity.valid);
+  input.setAttribute('aria-invalid',String(wrong));
+  if(wrong){
+   input.setAttribute('aria-describedby',err);
+   issues.push(fieldNames[input.id]+' 항목에 '+fmt(+input.min)+'~'+fmt(+input.max)+' 사이의 정수를 입력하세요.');
+  }else input.removeAttribute('aria-describedby');
+ }
+ set(err,issues[0]||'');
+ return !issues.length;
+}
+function pickTask(newMode){
+ const mode=service();
+ by('service-fields').hidden=mode==='none';
+ const hints={none:'직접 붙이면 대행 수수료가 없습니다. 직접 쓴 라벨과 작업 비용을 개당 준비비에 반영하세요.',attach:'바코드를 새로 붙일 수량만 적으세요. 작업을 맡길 수 있는 센터인지 확인하세요.',fix:'훼손·오부착 등으로 다시 붙이는 수량만 입력하세요. 중형의 수정 단가는 새 부착 단가와 다릅니다.'};
+ set('task-hint',hints[mode]);
+ if(mode!=='none'){
+  by('rate').value=unitRates[mode][Number(by('size').value)];
+  if(newMode)by('charged').value=mode==='fix'?1:by('quantity').value;
+ }
+}
+let fullQty=true;
+function inbound(event){
+ const mode=service();
+ const changed=event?.target;
+ if(changed?.name==='task'){
+  fullQty=mode==='attach';
+  pickTask(true);
+ }else if(changed?.id==='size')pickTask(false);
+ else if(changed?.id==='charged')fullQty=mode==='attach'&&num('charged')===num('quantity');
+ else if(changed?.id==='quantity'&&fullQty&&mode==='attach')by('charged').value=by('quantity').value;
+ const q=num('quantity');
+ by('charged').max=Number.isSafeInteger(q)&&q>0?q:1000000;
+ if(!validate('inbound','in-error')){
+  by('cost-figure').hidden=true;
+  set('total','—');set('per','입력값을 확인하면 비용이 표시됩니다.');return;
+ }
+ by('cost-figure').hidden=false;
+ const freight=num('shipping'),prep=num('preparation'),pack=prep*q;
+ const billed=mode==='none'?0:num('charged');
+ const rate=mode==='none'?0:num('rate');
+ const label=billed*rate, total=freight+pack+label;
+ set('total',fmt(total));
+ set('per','입고 한 개당 '+won(total/q)+' · 부가세 자동 계산 제외');
+ set('freight-formula','전체 운임을 '+fmt(q)+'개에 배분');
+ set('pack-formula',won(prep)+' × '+fmt(q)+'개');
+ set('label-title',{none:'바코드 대행 수수료',attach:'바코드 부착 대행',fix:'바코드 오류 수정'}[mode]);
+ set('label-formula',mode==='none'?'직접 준비 선택':won(rate)+' × '+fmt(billed)+'개');
+ for(const [id,value] of Object.entries({freight,pack,label})){
+  set(id+'-value',won(value));width(id,value,total);
+ }
+ set('cost-advice',mode==='none'?'운임과 개당 준비비만 합산했습니다. 고객에게 보내는 배송비는 별도입니다.':'입고 한 개당 운임은 '+won(freight/q)+', 바코드 작업비는 평균 '+won(label/q)+'입니다. 포장·작업 준비비 '+won(prep)+'도 포함했습니다.');
+}
+function daily(){
+ if(!validate('daily','day-error')){
+  by('daily-figure').hidden=true;set('limit','—');set('bottleneck','입력값을 확인하면 인원이 표시됩니다.');return;
+ }
+ by('daily-figure').hidden=false;
+ const demand=num('target'),units=num('units'),stock=num('stock');
+ const limits={goal:demand,inventory:Math.floor(stock/units),orders:Math.max(0,num('capacity')-num('reserved')),review:Math.floor(num('minutes')/num('each'))};
+ const values=Object.values(limits);
+ const least=Math.min(...values),most=Math.max(...values);
+ const names={goal:'모집 목표',inventory:'가용 재고',orders:'출고 여력',review:'검수 시간'};
+ const binding=[];
+ for(const [id,value] of Object.entries(limits)){
+  if(value===least)binding.push(names[id]);
+  by(id+'-row').classList.toggle('limiting',value===least);
+  set(id+'-value',people(value));width(id,value,most);
+ }
+ set('limit',fmt(least));
+ set('bottleneck',!demand?'남은 모집 목표가 없습니다.':least===demand?'오늘 목표 인원을 모두 받을 수 있습니다.':binding.join(' · ')+' 기준으로 정한 한도입니다.');
+ let advice=least?'오늘 '+people(least)+'을 받으면 상품 '+fmt(least*units)+'개와 검수 시간 '+fmt(least*num('each'))+'분이 필요합니다. 남은 모집 목표는 '+people(demand-least)+'입니다.':'';
+ if(!demand)advice='다음 모집을 계획할 때 남은 목표 인원부터 입력하세요.';
+ else if(!least)advice='한도가 0명인 항목을 먼저 확인하고 모집 일정을 다시 정하세요.';
+ if(demand*units>stock)advice+=' 남은 목표 전체를 채우려면 상품 '+fmt(demand*units-stock)+'개가 더 필요합니다.';
+ set('day-advice',advice);
+}
+for(const id of ['inbound','daily']){
+ const refresh=id==='inbound'?inbound:daily;
+ by(id).addEventListener('input',refresh);
+ by(id+'-reset').addEventListener('click',()=>{
+  for(const input of by(id).querySelectorAll('input')){
+   if(input.type==='radio')input.checked=input.defaultChecked;
+   else input.value=input.defaultValue;
+  }
+  if(id==='inbound'){by('size').value='1';fullQty=true;pickTask(true)}
+  refresh();
+ });
+}
+pickTask(true);inbound();daily();
+</script>
+</body></html>
